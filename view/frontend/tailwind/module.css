@@ -1,0 +1,41 @@
+/* Mage2Expert Hide Price – Hyvä compatibility. Styles of the base module's "price hidden" label. */
+@source "../templates";
+
+.price-hidden-label {
+  align-items: center;
+  background-color: #fff6ef;
+  border: 1px solid #ffd7b8;
+  border-radius: 3px;
+  color: #ff5501;
+  display: inline-flex;
+  font-size: 14px;
+  font-style: italic;
+  font-weight: 600;
+  gap: 6px;
+  letter-spacing: .02em;
+  line-height: 1.4;
+  margin: 7px 0;
+  padding: 5px 12px;
+}
+
+.price-hidden-label::before {
+  background-color: #ff5501;
+  content: '';
+  flex: 0 0 auto;
+  height: 14px;
+  -webkit-mask: url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.3 11.3 0 0 0 3.54.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.3 11.3 0 0 0 .57 3.54 1 1 0 0 1-.25 1.02l-2.2 2.2z"/%3E%3C/svg%3E') center / contain no-repeat;
+  mask: url('data:image/svg+xml;charset=utf-8,%3Csvg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24"%3E%3Cpath d="M6.62 10.79a15.05 15.05 0 0 0 6.59 6.59l2.2-2.2a1 1 0 0 1 1.02-.24 11.3 11.3 0 0 0 3.54.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1 11.3 11.3 0 0 0 .57 3.54 1 1 0 0 1-.25 1.02l-2.2 2.2z"/%3E%3C/svg%3E') center / contain no-repeat;
+  width: 14px;
+}
+
+/* Smaller label in product lists and on the compare page */
+.product-item .price-hidden-label,
+body.catalog-product-compare-index .price-hidden-label {
+  font-size: 13px;
+  padding: 4px 10px;
+}
+
+/* Product page: the label sits where Hyvä shows the price */
+.mage2expert-hideprice-price .price-hidden-label {
+  margin: 0;
+}

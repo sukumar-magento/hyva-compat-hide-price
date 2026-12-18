@@ -1,0 +1,39 @@
+<?php
+/**
+ * Copyright © Mage2Expert. All rights reserved.
+ *
+ * Hyvä output for products whose price is hidden by Mage2Expert Hide Price:
+ * the replacement text (instead of the product page price) or the Call To Action button
+ * (instead of quantity / Add to Cart). Label, text and target page come from the base module's settings.
+ */
+declare(strict_types=1);
+
+use Mage2Expert\HidePrice\ViewModel\HidePrice;
+use Magento\Framework\Escaper;
+use Magento\Framework\View\Element\Template;
+
+/** @var Template $block */
+/** @var Escaper $escaper */
+
+/** @var HidePrice $viewModel */
+$viewModel = $block->getData('hide_price_view_model');
+$context = (string)$block->getData('context');
+?>
+<?php if ($context === 'price'): ?>
+<div class="mage2expert-hideprice-price price-box">
+    <span class="price-hidden-label"><?= $escaper->escapeHtml($block->getData('replacement_text')) ?></span>
+</div>
+<?php else: ?>
+    <?php
+    $sizeClasses = [
+        'button' => '',
+        'list' => 'text-sm',
+        'compare' => 'text-sm me-auto',
+        'wishlist' => 'text-sm w-full justify-center',
+    ];
+    $classes = trim('mage2expert-hideprice-cta btn btn-primary ' . ($sizeClasses[$context] ?? ''));
+    ?>
+<a href="<?= $escaper->escapeUrl((string)$viewModel->getCtaUrl()) ?>"
+   class="<?= $escaper->escapeHtmlAttr($classes) ?>"
+><?= $escaper->escapeHtml($viewModel->getCtaLabel()) ?></a>
+<?php endif; ?>

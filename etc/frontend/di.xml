@@ -1,0 +1,20 @@
+<?xml version="1.0"?>
+<!--
+/**
+ * Copyright © Mage2Expert. All rights reserved.
+ */
+-->
+<config xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+        xsi:noNamespaceSchemaLocation="urn:magento:framework:ObjectManager/etc/config.xsd">
+    <!-- Registers this module for Hyvä (its Tailwind styles are added to the theme build) -->
+    <type name="Hyva\CompatModuleFallback\Model\CompatModuleRegistry">
+        <arguments>
+            <argument name="compatModules" xsi:type="array">
+                <item name="mage2expert-hideprice" xsi:type="array">
+                    <item name="original_module" xsi:type="string">Mage2Expert_HidePrice</item>
+                    <item name="compat_module" xsi:type="string">Mage2Expert_HyvaCompatHidePrice</item>
+                </item>
+            </argument>
+        </arguments>
+    </type>
+</config>

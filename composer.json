@@ -1,0 +1,44 @@
+{
+    "name": "mage2expert/hyva-compat-hide-price",
+    "description": "Hyvä Theme compatibility module for Mage2Expert Hide Price (mage2expert/module-hide-price).",
+    "type": "magento2-module",
+    "license": [
+        "OSL-3.0"
+    ],
+    "keywords": [
+        "magento2",
+        "hyva",
+        "hyva-theme",
+        "hyva-compatibility",
+        "hide price",
+        "call for price",
+        "mage2expert"
+    ],
+    "homepage": "https://magentoexpert.co.in",
+    "authors": [
+        {
+            "name": "Magento Expert",
+            "email": "sukumargorai@gmail.com",
+            "homepage": "https://magentoexpert.co.in",
+            "role": "Developer"
+        }
+    ],
+    "support": {
+        "email": "sukumargorai@gmail.com",
+        "docs": "https://magentoexpert.co.in/extensions/hide-price.html"
+    },
+    "require": {
+        "php": "~8.1.0||~8.2.0||~8.3.0||~8.4.0||~8.5.0",
+        "magento/framework": "^103.0",
+        "hyva-themes/magento2-compat-module-fallback": "^1.0",
+        "mage2expert/module-hide-price": "^1.0"
+    },
+    "autoload": {
+        "files": [
+            "registration.php"
+        ],
+        "psr-4": {
+            "Mage2Expert\\HyvaCompatHidePrice\\": ""
+        }
+    }
+}
